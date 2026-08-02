@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Cybersécurité & Développement Logiciel</title>
+    <!-- Google Fonts pour un rendu premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #030508;
+            color: #c0caf5;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Canvas particules en arrière-plan */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .portfolio {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(31, 111, 235, 0.3);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(31, 111, 235, 0.2);
+        }
+
+        /* Navigation sticky */
+        .navbar {
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(31, 111, 235, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar a {
+            color: #e6edf3;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        .navbar a:hover {
+            color: #58a6ff;
+            background: rgba(31, 111, 235, 0.15);
+            box-shadow: 0 0 12px rgba(31, 111, 235, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(13, 17, 23, 0.9) 0%, rgba(22, 27, 34, 0.9) 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid #1f6feb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(31, 111, 235, 0.15), transparent 70%);
+            animation: rotateGlow 15s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .name {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(88, 166, 255, 0.6);
+            position: relative;
+        }
+
+        .title {
+            font-size: 1.3rem;
+            color: #c0caf5;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .badge-container {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(31, 111, 235, 0.15);
+            border: 1px solid rgba(31, 111, 235, 0.6);
+            border-radius: 30px;
+            padding: 0.6rem 1.8rem;
+            color: #58a6ff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            cursor: default;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(31, 111, 235, 0.5);
+            background: rgba(31, 111, 235, 0.25);
+        }
+
+        .section {
+            padding: 2.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            font-size: 1.8rem;
+            color: #58a6ff;
+            border-left: 5px solid #1f6feb;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 0 10px rgba(31, 111, 235, 0.5);
+        }
+
+        .about-text {
+            line-height: 1.9;
+            color: #e6edf3;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .skill-categories {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .skill-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skill-group h3 {
+            color: #e6edf3;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 30px;
+            padding: 0.5rem 1.3rem;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .cyber-tag {
+            border-color: #f85149;
+            color: #f85149;
+            background: rgba(248, 81, 73, 0.1);
+        }
+
+        .cyber-tag:hover {
+            background: rgba(248, 81, 73, 0.2);
+            box-shadow: 0 0 20px rgba(248, 81, 73, 0.5);
+        }
+
+        .dev-tag {
+            border-color: #3fb950;
+            color: #3fb950;
+            background: rgba(63, 185, 80, 0.1);
+        }
+
+        .dev-tag:hover {
+            background: rgba(63, 185, 80, 0.2);
+            box-shadow: 0 0 20px rgba(63, 185, 80, 0.5);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #58a6ff;
+            box-shadow: 0 20px 40px rgba(31, 111, 235, 0.3);
+            background: rgba(31, 111, 235, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px #58a6ff);
+        }
+
+        .service-name {
+            font-weight: 700;
+            color: #e6edf3;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .service-desc {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+
+        .cert-highlight {
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid rgba(248, 81, 73, 0.6);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cert-highlight:hover {
+            background: rgba(248, 81, 73, 0.2);
+            box-shadow: 0 0 30px rgba(248, 81, 73, 0.5);
+            transform: scale(1.02);
+        }
+
+        .cert-logo {
+            font-size: 2.5rem;
+            color: #f85149;
+        }
+
+        .cert-text {
+            font-weight: 700;
+            color: #f0f6fc;
+            font-size: 1.2rem;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #e6edf3;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .contact-line a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        .contact-line:hover {
+            background: rgba(31, 111, 235, 0.1);
+            border-color: rgba(31, 111, 235, 0.4);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            max-width: 500px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(22, 27, 34, 0.8);
+            color: #e6edf3;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #58a6ff;
+            box-shadow: 0 0 15px rgba(31, 111, 235, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1f6feb, #58a6ff);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(31, 111, 235, 0.4);
+            font-size: 0.95rem;
+            justify-self: start;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(31, 111, 235, 0.6);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #484f58;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            font-style: italic;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Modale */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(31, 111, 235, 0.5);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(31, 111, 235, 0.4);
+            transform: translateY(30px);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: #8b949e;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #f85149;
+            transform: scale(1.2);
+        }
+
+        .modal h2 {
+            font-family: 'Share Tech Mono', monospace;
+            color: #58a6ff;
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            color: #c0caf5;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal .btn {
+            display: inline-block;
+        }
+
+        /* Bouton retour en haut */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1f6feb;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(31, 111, 235, 0.5);
+            z-index: 50;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            background: #58a6ff;
+        }
+
+        /* Animation au scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        .address-section {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .address-section h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: #00d4ff; /* adapte à ton thème */
+        }
+
+        .address-section p {
+            margin: 5px 0;
+            font-size: 1rem;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="portfolio">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <a href="#about">À propos</a>
+            <a href="#skills">Compétences</a>
+            <a href="#services">Prestations</a>
+            <a href="#cert">Certification</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="name">Traore Fabrice</div>
+            <div class="title">Administrateur en Réseaux et Sécurité informatique</div>
+            <div class="badge-container">
+                <div class="badge"><span>🛡️</span> Ingénieur Sécurité informatique</div>
+                <div class="badge"><span>💻</span> Créateur de Logiciel entreprise</div>
+            </div>
+        </header>
+
+        <!-- À propos -->
+        <section class="section fade-up" id="about">
+            <div class="section-title">📌 À propos</div>
+            <p class="about-text">
+                Diplômé d’une Licence en <strong>Administration et sécurité des Réseaux</strong>, mon
+                parcours universitaire m’a permis de développer des compétences en sécurité
+                informatique, réseau informatique, dévelopement d’application web et mobile,
+                et en administration des servers et bases de données. Motivé par les
+                environnements techniques, je me distingue par mon adaptation aux systèmes
+                numériques, mes aptitudes en communication et la gestion des systèmes
+                informatiques.
+
+            </p>
+        </section>
+
+        <!-- Compétences (cliquables) -->
+        <section class="section fade-up" id="skills">
+            <div class="section-title">🧠 Compétences</div>
+            <div class="skill-categories">
+                <div class="skill-group">
+                    <h3>🔐 Sécurité Informatique</h3>
+                    <div class="skill-list" id="cyber-skills">
+                        <!-- Les tags seront générés dynamiquement -->
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>⚙️ Création de logiciel & Administration</h3>
+                    <div class="skill-list" id="dev-skills">
+                        <!-- Les tags seront générés dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prestations (cliquables) -->
+        <section class="section fade-up" id="services">
+            <div class="section-title">💼 Prestations</div>
+            <div class="services-grid" id="services-container">
+                <!-- Généré en JS -->
+            </div>
+        </section>
+
+        <!-- Certification (cliquable) -->
+        <section class="section fade-up" id="cert">
+            <div class="section-title">🎖️ Certifications</div>
+            <div class="cert-highlight" id="cert-ceh">
+                <div class="cert-logo">🎓</div>
+                <div>
+                    <div class="cert-text">Fortinet Certified Fundamentals in Cybersecurity</div>
+                    <div style="color:#8b949e; font-size:0.9rem;">Acquisition des connaissances fondamentales en cybersécurité, 
+                        incluant les les menaces informatiques, les bonnes pratiques de sécurité, les concepts de sécurité réseaux
+                     et le rôle des solutions Fortinet dans la protection des systèmes d'information.</div>
+                </div>
+            </div>
+
+            <div class="cert-highlight" id="cert-ceh">
+                <div class="cert-logo">🎓</div>
+                <div>
+                    <div class="cert-text">Fortinet Certified Associate in Cybersecurity</div>
+                    <div style="color:#8b949e; font-size:0.9rem;">Formation axée sur les concepts essentiels de la cybersécurité, les architectures 
+                    de sécurité réseau, les menaces courantes, et les solutions Fortinet de prévention, de détection et de protection.</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Contact amélioré -->
+        <section class="section fade-up" id="contact">
+            <div class="section-title">📬 Contact</div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-line">📧 <a
+                            href="mailto:traorefabrice77@gmail.com">traorefabrice77@gmail.com</a></div>
+                    
+                    <div class="contact-line">👤 +1 263 366 2690</div>
+                </div>
+                <form class="contact-form" action="mailto:traorefabrice77@gmail.com" method="post" enctype="text/plain">
+                    <input type="text" placeholder="Votre nom" required>
+                    <input type="email" placeholder="Votre email" required>
+                    <textarea rows="4" placeholder="Votre message" required></textarea>
+                    <button type="submit" class="btn"><i class="fa-solid fa-comment"></i>Envoyer</button>
+                </form>
+            </div>
+
+            <!-- Nouvelle section Adresse -->
+            <div class="address-section">
+                <h3>📍 Adresse</h3>
+                <p>110 Rue de la Barre, J4K 1A3</p>
+                <p>Longueuil, Québec, Canada</p>
+            </div>
+
+        </section>
+
+        
+    </div>
+
+    <!-- Modale générique -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div id="modal-content">
+                <!-- Rempli dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="back-to-top" title="Retour en haut">↑</button>
+
+    <script>
+        (function () {
+            // ---------- PARTICULES ANIMÉES (fond) ----------
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.radius = Math.random() * 1.5 + 0.5;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(88, 166, 255, 0.6)';
+                    ctx.fill();
+                }
+            }
+
+            function initParticles(count = 80) {
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            initParticles();
+
+            function drawLines() {
+                const maxDist = 120;
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < maxDist) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(31, 111, 235, ${0.1 * (1 - dist / maxDist)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                drawLines();
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // ---------- DONNÉES DES COMPÉTENCES ----------
+            const skillsData = {
+                cyber: [
+                    { name: "Audit de sécurité", desc: "Analyse approfondie des infrastructures pour identifier les failles et proposer des plans de remédiation." },
+                    { name: "Test d'intrusion", desc: "Simulation d'attaques réelles (pentest) pour évaluer la résistance des systèmes." },
+                    { name: "Analyse du trafic Réseaux", desc: "Mise en place d'outils pour une analyse approfondie du réseau interne." },
+                    { name: "Pare-feu (Firewall)", desc: "Déploiement et configuration de pare-feux matériels et logiciels (pfSense, iptables, Fotigate, Cisco ASA.)." },
+                    { name: "Réseaux Privés Virtuels (VPN)", desc: "Mise en place de tunnels VPN sécurisés (IPsec, OpenVPN, WireGuard)." },
+                    { name: "Virtualisation", desc: "Administration d'hyperviseurs (VMware, VirtualBox, Hyper-V) pour la création de labs sécurisés." },
+                    { name: "Gestion des Serveurs", desc: "Administration de serveurs Windows/Linux, gestion des services critiques." },
+                    { name: "Scan de vulnérabilités", desc: "Utilisation d'outils comme Nessus, OpenVAS, Scripts Python pour détecter les CVE et les corriger." }
+                ],
+                dev: [
+                    { name: "Bureautique", desc: "Microsoft Office (Word, Excel, PowerPoint, Outlook). Google Workspace (Docs, Sheets, Slides)." },
+                    { name: "Développement Web", desc: "Création de sites et applications web modernes (C++, JavaScript, React)." },
+                    { name: "Développement d'application mobile", desc: "Conception d'applications mobiles multiplateformes (Flutter, React Native)." },
+                    { name: "Développement Backend", desc: "API REST robustes avec Node.js, Python, gestion de l'authentification." },
+                    { name: "Gestion & Création Base de données", desc: "Modélisation, administration et optimisation de bases SQL et NoSQL." },
+                    { name: "Configuration réseau", desc: "Plan d'adressage, VLANs, routage, ACL." },
+                    { name: "Maintenance IT", desc: "Support utilisateur, dépannage matériel et logiciel, gestion de parc." },
+                    { name: "Administration de Serveurs Windows-Linux", desc: "Gestion des annuaires Active Directory, stratégies de groupe, automatisation." }
+                ]
+            };
+
+            // Services
+            const servicesData = [
+                { icon: "🕵️", name: "Test d'intrusion", desc: "Évaluation de la robustesse de vos systèmes par simulations d'attaques réelles.", detail: "Nous réalisons des tests en boîte noire, blanche ou grise, avec un rapport détaillé et des recommandations de correction." },
+                { icon: "📋", name: "Audit de sécurité", desc: "Analyse complète de votre infrastructure et recommandations de sécurisation.", detail: "Audit organisationnel et technique, conformité RGPD, analyse des configurations et des politiques de sécurité." },
+                { icon: "🖥️", name: "Création de logiciels", desc: "Développement d'applications sur mesure et d'outils de sécurité.", detail: "Du cahier des charges à la mise en production, nous développons des solutions logicielles adaptées à vos besoins métier." },
+                { icon: "🛡️", name: "Administration de Réseau", desc: "Conception, configuration et sécurisation de réseaux informatiques.", detail: "Architecture LAN/WAN, mise en place de DMZ, VLAN, VPN, supervision et maintenance proactive." },
+                { icon: "🌐", name: "Administration des serveurs", desc: "Conception, configuration et sécurisation des serveurs.", detail: "Installation et durcissement de serveurs Windows Server et Linux, gestion des sauvegardes et de la haute disponibilité." }
+            ];
+
+            // Certification
+            const certData = {
+                title: "Fortinet Certified Fundamentals in Cybersecurity and Associate in Cybersecurity",
+                subtitle: "Fortinet, Acquisition des connaissances fondamentales en cybersécurité",
+                detail: "La certification NSE 1 valide les bonnes pratiques de sécurité. Elle couvre les menaces informatiques, et la protection des systèmes d'information."
+            };
+            
+
+            // ---------- GÉNÉRATION DYNAMIQUE DES TAGS ----------
+            const cyberContainer = document.getElementById('cyber-skills');
+            const devContainer = document.getElementById('dev-skills');
+
+            function createSkillTags(container, skills, cssClass) {
+                skills.forEach(skill => {
+                    const span = document.createElement('span');
+                    span.className = `skill-tag ${cssClass}`;
+                    span.textContent = skill.name;
+                    span.addEventListener('click', () => openModal(skill.name, skill.desc));
+                    container.appendChild(span);
+                });
+            }
+
+            createSkillTags(cyberContainer, skillsData.cyber, 'cyber-tag');
+            createSkillTags(devContainer, skillsData.dev, 'dev-tag');
+
+            // ---------- GÉNÉRATION DES SERVICES ----------
+            const servicesContainer = document.getElementById('services-container');
+            servicesData.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.innerHTML = `
+                    <div class="service-icon">${service.icon}</div>
+                    <div class="service-name">${service.name}</div>
+                    <div class="service-desc">${service.desc}</div>
+                `;
+                card.addEventListener('click', () => openModal(service.name, service.detail));
+                servicesContainer.appendChild(card);
+            });
+
+            // ---------- CERTIFICATION CLIQUABLE ----------
+            document.getElementById('cert-ceh').addEventListener('click', () => {
+                openModal(certData.title, certData.detail, true);
+            });
+
+            // ---------- GESTION DE LA MODALE ----------
+            const modalOverlay = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalClose = document.getElementById('modal-close');
+
+            function openModal(title, description, isCert = false) {
+                let html = `<h2>${title}</h2><p>${description}</p>`;
+                if (isCert) {
+                    html += `<p style="color:#8b949e; font-style:italic;">${certData.subtitle}</p>`;
+                }
+                html += `<button class="btn" onclick="document.getElementById('modal').classList.remove('active')">Fermer</button>`;
+                modalContent.innerHTML = html;
+                modalOverlay.classList.add('active');
+            }
+
+            modalClose.addEventListener('click', () => modalOverlay.classList.remove('active'));
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+            });
+
+            // ---------- ANIMATION AU SCROLL ----------
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            fadeElements.forEach(el => observer.observe(el));
+
+            // ---------- RETOUR EN HAUT ----------
+            const backBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                backBtn.style.display = window.scrollY > 500 ? 'flex' : 'none';
+            });
+            backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Défilement doux pour la navigation
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const target = document.getElementById(targetId);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
